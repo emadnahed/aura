@@ -1,153 +1,345 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-IN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Aura — Your Personal Colour Season App</title>
-  <meta name="description" content="Aura analyses your skin tone and builds your personal colour palette. Discover your season, build daily outfits, and dress with confidence." />
-  <style>
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: #100E1E;
-      color: #F3EBD9;
-      min-height: 100vh;
-    }
-    .hero {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 80px 24px 60px;
-      min-height: 60vh;
-    }
-    .logo {
-      width: 80px;
-      height: 80px;
-      border-radius: 20px;
-      background: linear-gradient(135deg, #C8A97E 0%, #8B6B4A 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 36px;
-      margin-bottom: 28px;
-      letter-spacing: -1px;
-    }
-    h1 {
-      font-size: clamp(2rem, 5vw, 3.2rem);
-      font-weight: 300;
-      letter-spacing: 8px;
-      text-transform: uppercase;
-      margin-bottom: 20px;
-      color: #F3EBD9;
-    }
-    .tagline {
-      font-size: 1.1rem;
-      color: rgba(243,235,217,0.6);
-      max-width: 480px;
-      line-height: 1.6;
-      margin-bottom: 48px;
-    }
-    .badges {
-      display: flex;
-      gap: 16px;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(243,235,217,0.08);
-      border: 1px solid rgba(243,235,217,0.18);
-      border-radius: 12px;
-      padding: 12px 20px;
-      font-size: 0.9rem;
-      color: #F3EBD9;
-      text-decoration: none;
-      transition: background 0.2s;
-    }
-    .badge:hover { background: rgba(243,235,217,0.14); }
-    .features {
-      max-width: 760px;
-      margin: 0 auto;
-      padding: 0 24px 80px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-    .feature {
-      background: rgba(243,235,217,0.04);
-      border: 1px solid rgba(243,235,217,0.1);
-      border-radius: 16px;
-      padding: 24px;
-    }
-    .feature h3 {
-      font-size: 0.85rem;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: #C8A97E;
-      margin-bottom: 10px;
-    }
-    .feature p {
-      font-size: 0.95rem;
-      color: rgba(243,235,217,0.6);
-      line-height: 1.55;
-    }
-    .footer {
-      border-top: 1px solid rgba(243,235,217,0.08);
-      padding: 32px 24px;
-      text-align: center;
-      font-size: 0.85rem;
-      color: rgba(243,235,217,0.35);
-    }
-    .footer a { color: rgba(243,235,217,0.5); text-decoration: none; }
-    .footer a:hover { color: rgba(243,235,217,0.8); }
-  </style>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Aura · Find the colours that suit you</title>
+  <meta name="description" content="Point your phone at any garment and Aura tells you if the colour suits you, why, and what to wear with it. Built for Indian and South Asian skin first. Join early access." />
+  <meta name="theme-color" content="#080313" />
+  <link rel="icon" href="assets/img/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Aura · Find the colours that suit you" />
+  <meta property="og:description" content="Check any garment in seconds. A verdict, a reason, and what to wear with it. Early access opening soon." />
+  <meta property="og:image" content="assets/img/og.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preload" href="assets/fonts/Anek-WideLight.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="preload" href="assets/fonts/Anek-WideBold.ttf" as="font" type="font/ttf" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=10" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MobileApplication","name":"Aura","operatingSystem":"Android, iOS","applicationCategory":"LifestyleApplication","description":"Find the colours that suit you and check any garment in seconds. Built for Indian and South Asian skin first.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+  </script>
 </head>
 <body>
-  <section class="hero">
-    <div class="logo">✦</div>
-    <h1>Aura</h1>
-    <p class="tagline">Your personal colour season, palette &amp; daily outfits — built from your skin tone.</p>
-    <div class="badges">
-      <a class="badge" href="https://apps.apple.com/app/id6843586099" aria-label="Download on the App Store">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-      <a class="badge" href="https://play.google.com/store/apps/details?id=ai.aura.mobile" aria-label="Get it on Google Play">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.83.94-1.3 1.6-.8l14 8.5c.6.37.6 1.23 0 1.6l-14 8.5c-.66.5-1.6.03-1.6-.8z"/></svg>
-        Google Play
-      </a>
-    </div>
-  </section>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <section class="features">
-    <div class="feature">
-      <h3>Colour Season</h3>
-      <p>Discover your personal season across 12 precision sub-seasons — Spring, Summer, Autumn, Winter — calibrated to your undertone, depth and clarity.</p>
-    </div>
-    <div class="feature">
-      <h3>Daily Outfits</h3>
-      <p>Aura chains your wardrobe — top, bottoms, shoes, cap — into complete outfits that stay inside your palette and match the weather.</p>
-    </div>
-    <div class="feature">
-      <h3>On-Device AI</h3>
-      <p>Skin analysis runs entirely on your device. No photos are uploaded or shared without your explicit permission.</p>
-    </div>
-    <div class="feature">
-      <h3>Real-Time Weather</h3>
-      <p>Outfit suggestions adapt to your local temperature automatically, so you're always dressed for the day ahead.</p>
-    </div>
-  </section>
+  <header class="nav" data-nav>
+    <a class="brand" href="#top" aria-label="Aura, back to top">
+      <img src="assets/img/mark-small.webp" alt="" width="30" height="30" />
+      <span>aura</span>
+    </a>
+    <nav aria-label="Sections">
+      <a href="#try">Try it</a>
+      <a href="#how">How it works</a>
+      <a href="#privacy">Privacy</a>
+      <a href="#pricing">Pricing</a>
+    </nav>
+    <a class="btn btn--small" href="#waitlist">Join early access</a>
+  </header>
+
+  <main id="main">
+    <!-- 1 · Hero: the app's own splash → welcome (mockups 01 and 03), as one shot. The supplied artwork is revealed,
+         never redrawn: a line of light draws the A's left stroke, then the right; the person lights; the aura
+         ripples out and the arc sweeps across; the mark rises; the words write in. 2.1 s, then still. -->
+    <section class="hero" id="top">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="hero__mark" aria-hidden="true">
+        <img class="m-glow" src="assets/img/mark-glow.webp" alt="" />
+        <img class="m-left" src="assets/img/mark-a.webp" alt="" />
+        <img class="m-right" src="assets/img/mark-a.webp" alt="" />
+        <img class="m-arc" src="assets/img/mark-arc.webp" alt="" />
+        <img class="m-person" src="assets/img/mark-person.webp" alt="" />
+        <span class="m-ring"></span><span class="m-ring"></span>
+        <span class="m-current"></span>
+      </div>
+      <p class="hero__word" aria-hidden="true">aura</p>
+      <h1 class="headline hero__title">
+        <span class="line"><span>Find the colours</span></span>
+        <span class="line"><span>that <strong>suit you.</strong></span></span>
+      </h1>
+      <p class="hero__sub w-in">Point your phone at any garment. Aura tells you if it suits you, why, and what to wear with it. Built for Indian and South Asian skin first.</p>
+      <div class="hero__actions w-in">
+        <a class="btn btn--welcome" href="#waitlist"><span class="ring-icon" aria-hidden="true"></span>Join early access</a>
+        <a class="link" href="#try">See it on a sample look</a>
+      </div>
+      <p class="hero__note w-in">Android and iPhone. Your first palette is free, with no account.</p>
+    </section>
+
+    <!-- 2 · The core moment, live: recolour the figure and read the verdict. -->
+    <section class="try" id="try" aria-labelledby="try-title">
+      <div class="try__head">
+        <h2 id="try-title" class="headline headline--md"><span>Does this</span> <strong>suit me?</strong></h2>
+        <p>The question in every shop. Pick a colour for Priya, our sample model, and see what Aura would tell her. Then build the rest of the outfit, one piece at a time.</p>
+      </div>
+
+      <div class="try__body">
+        <div class="try__figure">
+          <div class="stage stage--small" aria-hidden="true"><span class="stage__ring"></span><span class="stage__pool"></span></div>
+          <span class="try__aura" aria-hidden="true"></span>
+          <canvas class="figure" width="768" height="1152" data-figure="try" role="img" aria-label="Priya wearing the outfit you are building"></canvas>
+        </div>
+
+        <div class="try__panel">
+          <div class="chain" role="tablist" aria-label="Outfit step">
+            <button role="tab" aria-selected="true" data-slot="top">Top</button>
+            <span aria-hidden="true">→</span>
+            <button role="tab" aria-selected="false" data-slot="bottom">Bottoms</button>
+            <span aria-hidden="true">→</span>
+            <button role="tab" aria-selected="false" data-slot="shoes">Shoes</button>
+          </div>
+
+          <div class="swatches" data-swatches role="tabpanel" aria-label="Colours to try"></div>
+
+          <div class="verdict" aria-live="polite">
+            <p class="verdict__kind" data-verdict-kind></p>
+            <p class="verdict__name" data-verdict-name></p>
+            <p class="verdict__why" data-verdict-why></p>
+            <button class="link verdict__try" data-verdict-try hidden></button>
+          </div>
+
+          <p class="outfit" data-outfit></p>
+          <p class="fineprint">Priya is a sample model, and Warm Autumn a sample palette. Yours comes from one face scan in the app, on your phone.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 · The app, in the order you use it. Desktop pins the phone and changes its screen as you scroll. -->
+    <section class="story" id="how" aria-labelledby="how-title">
+      <div class="story__sticky">
+        <div class="story__copy">
+          <h2 id="how-title" class="headline headline--md"><span>One scan.</span> <strong>Then every answer is a tap.</strong></h2>
+          <div class="story__rail" aria-hidden="true"><span data-rail></span></div>
+          <ol class="story__steps">
+            <li data-step="0" class="is-active">
+              <h3>Face a window. Hold still.</h3>
+              <div class="story__more"><div>
+                <p>One face scan reads your undertone, depth, contrast and clarity. It runs on your phone, and the photo isn't uploaded.</p>
+                <img class="story__inline" src="assets/screens/09-3.webp" alt="Aura's face scan: light check reads Good, with a gold oval around the face" loading="lazy" width="420" height="913" />
+              </div></div>
+            </li>
+            <li data-step="1">
+              <h3>Your palette, with how sure we are.</h3>
+              <div class="story__more"><div>
+                <p>Eight colours that suit you, three to go lighter on, and a confidence line. Something looks off? Correct what we read.</p>
+                <img class="story__inline" src="assets/screens/10-2.webp" alt="Aura's palette screen: Warm Autumn, warm undertone, high confidence, with eight swatches that suit you" loading="lazy" width="420" height="913" />
+              </div></div>
+            </li>
+            <li data-step="2">
+              <h3>Point at any garment.</h3>
+              <div class="story__more"><div>
+                <p>In a shop or on a product page: a verdict and one plain sentence of why. Never a bare score.</p>
+                <img class="story__inline" src="assets/screens/12-2.webp" alt="Garment check: a dusty teal kurta, verdict Suits you, with colours it pairs with" loading="lazy" width="420" height="913" />
+              </div></div>
+            </li>
+            <li data-step="3">
+              <h3>Then the whole outfit.</h3>
+              <div class="story__more"><div>
+                <p>The top first, then bottoms that go with it, then shoes for both. Pieces you already own come first.</p>
+                <img class="story__inline" src="assets/screens/11-2.webp" alt="Outfit matcher: Priya in a dusty teal top, choosing bottoms, cream suits her" loading="lazy" width="420" height="913" />
+              </div></div>
+            </li>
+            <li data-step="4">
+              <h3>On your figure.</h3>
+              <div class="story__more"><div>
+                <p>See a look on your own shape, in evening light or daylight, before you buy it. With Aura Plus.</p>
+                <img class="story__inline" src="assets/screens/15-2.webp" alt="Mirror: Priya's figure wearing rust and olive, marked Suits you" loading="lazy" width="420" height="913" />
+              </div></div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="story__phone" aria-hidden="true">
+          <div class="phone" data-phone data-step="0">
+            <img class="is-active" data-screen="0" src="assets/screens/09-3.webp" alt="" width="420" height="913" />
+            <!-- Face capture (app motion spec): a ring fills around the oval as the frames are taken; here, as you scroll. -->
+            <svg class="scan-ring" data-scan-ring viewBox="0 0 420 884" preserveAspectRatio="xMidYMid slice"><ellipse cx="207.5" cy="335" rx="171" ry="220" pathLength="1" /></svg>
+            <img data-screen="1" src="assets/screens/10-2.webp" alt="" width="420" height="913" loading="lazy" />
+            <img data-screen="2" class="frame" src="assets/screens/12-2.webp" alt="" width="420" height="913" loading="lazy" />
+            <!-- Garment verdict (app motion spec): the sheet rises over the frozen frame. -->
+            <img data-screen="2" class="sheet" src="assets/screens/12-2.webp" alt="" width="420" height="913" loading="lazy" />
+            <img data-screen="3" src="assets/screens/11-2.webp" alt="" width="420" height="913" loading="lazy" />
+            <img data-screen="4" src="assets/screens/15-2.webp" alt="" width="420" height="913" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 · What we promise, on the light ground: the one section that changes the page's temperature. -->
+    <section class="honest" aria-labelledby="honest-title">
+      <h2 id="honest-title" class="headline headline--md"><span>Honest</span> <strong>by design.</strong></h2>
+      <ul class="promises">
+        <li><strong>Your palette is free.</strong> Before any sign-up, before any payment. So are the garment verdict and outfit ideas.</li>
+        <li><strong>We rate colours, never people.</strong> Not faces, not bodies, not skin. Just how a colour sits with your palette.</li>
+        <li><strong>No ads. No tracking. No countdowns.</strong> And cancelling Plus is as easy as starting it.</li>
+        <li><strong>Commissions never change a verdict.</strong> When we link to Myntra, Ajio or another store you use, we say we may earn. The verdict stays the same.</li>
+        <li><strong>We show how sure we are.</strong> Light changes colour. When the light is poor, Aura says so and asks for a retake in daylight.</li>
+      </ul>
+    </section>
+
+    <!-- 5 · Privacy: the face stays on the phone. -->
+    <section class="privacy" id="privacy" aria-labelledby="privacy-title">
+      <div class="privacy__art" aria-hidden="true">
+        <svg viewBox="0 0 300 180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect class="draw" x="20" y="10" width="92" height="160" rx="16" />
+          <path class="draw" d="M52 22h28" />
+          <circle class="draw" cx="66" cy="62" r="13" />
+          <path class="draw" d="M44 98c3-14 12-22 22-22s19 8 22 22" />
+          <circle class="draw" cx="66" cy="114" r="6" />
+          <path class="draw" d="M58 160v-26l-6 14m22 12v-26l6 14M60 124h12" />
+          <path class="draw dash" d="M126 92h52" />
+          <path class="draw" d="M206 112h52a20 20 0 0 0 0-40 28 28 0 0 0-54 6 17 17 0 0 0 2 34z" />
+          <path class="draw" d="M200 134 266 54" />
+        </svg>
+      </div>
+      <div class="privacy__copy">
+        <h2 id="privacy-title" class="headline headline--md"><span>Your face</span> <strong>stays here.</strong></h2>
+        <p>The scan runs on your phone. Aura reads your colours from the photo and doesn't keep it unless you turn backup on. Your figure is built on the phone too.</p>
+        <p>Deleting your face and body data is one tap, in Privacy. Nothing leaves your phone unless you turn it on.</p>
+      </div>
+    </section>
+
+    <!-- 6 · The accuracy promise: the claim is measured before it is made. -->
+    <section class="proof" aria-labelledby="proof-title">
+      <h2 id="proof-title" class="headline headline--md"><span>Accuracy</span> <strong>you can check.</strong></h2>
+      <div class="proof__cols">
+        <p>Colour apps are often accused of giving different answers each scan, and of getting deeper skin wrong. We'd rather show our work.</p>
+        <p>Before we claim a number, we're measuring it: real people who have agreed to take part, across skin tones and starting with South Asian and deeper skin. Trained colour analysts read each person, then Aura does, in daylight and in warm shop light. The results go on this page, whatever they are.</p>
+      </div>
+      <table class="study">
+        <caption class="sr-only">What we are measuring before we claim accuracy</caption>
+        <thead><tr><th scope="col">What we measure</th><th scope="col">How</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          <tr><td>Agreement with trained analysts</td><td>The same person read by analysts and by Aura, without either seeing the other's answer</td><td>Measuring</td></tr>
+          <tr><td>Same answer on a re-scan</td><td>Each person scanned again on another day, in different light</td><td>Measuring</td></tr>
+          <tr><td>Budget Android in shop light</td><td>Scans on low-cost phones under warm store lighting</td><td>Testing</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 7 · Pricing, as planned for launch. -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <h2 id="pricing-title" class="headline headline--md"><span>Free to start.</span> <strong>Priced for India.</strong></h2>
+      <div class="plans">
+        <div class="plan">
+          <h3>Free, always</h3>
+          <ul>
+            <li>Your palette, from one scan</li>
+            <li>A verdict on any garment</li>
+            <li>Outfit ideas from your colours</li>
+            <li>Shop links with the verdict on every product</li>
+          </ul>
+        </div>
+        <div class="plan plan--plus">
+          <h3>Aura Plus</h3>
+          <p class="price"><strong>₹499</strong> a year <span>· or ₹79 a month</span></p>
+          <ul>
+            <li>Unlimited scans</li>
+            <li>A daily outfit from your wardrobe</li>
+            <li>Every look on your own figure</li>
+            <li>7 days free, with a reminder before it ends</li>
+          </ul>
+        </div>
+      </div>
+      <p class="fineprint">Planned launch prices. Early-access members hear first if they change.</p>
+    </section>
+
+    <!-- 8 · Questions. -->
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" class="headline headline--md"><span>What people</span> <strong>ask first.</strong></h2>
+      <div class="faq__list">
+        <details>
+          <summary>Does it work for my skin tone?</summary>
+          <p>Aura is built for every skin tone, with Indian, South Asian and deeper skin as the first audience rather than an add-on. That's where we're testing hardest, and where we'll publish results first.</p>
+        </details>
+        <details>
+          <summary>Is my photo uploaded anywhere?</summary>
+          <p>No. The face scan is read on your phone and the photo isn't stored unless you choose backup. You can delete your face and body data in one tap.</p>
+        </details>
+        <details>
+          <summary>Do I have to photograph my whole wardrobe?</summary>
+          <p>No. Aura is useful from one garment. Add pieces you own when you want outfits to start from them.</p>
+        </details>
+        <details>
+          <summary>Which phones does it run on?</summary>
+          <p>Android and iPhone. We're testing on budget Android phones in real shop light, because that's where most people will use it.</p>
+        </details>
+        <details>
+          <summary>When can I use it?</summary>
+          <p>Early access opens in small batches, starting in India. Join the list and we'll email you once, when your invite is ready.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- 9 · The waitlist. -->
+    <section class="waitlist" id="waitlist" aria-labelledby="waitlist-title">
+      <div class="waitlist__copy">
+        <h2 id="waitlist-title" class="headline headline--md"><span>Get</span> <strong>early access.</strong></h2>
+        <p>Early access opens in small batches. Tell us a little about how you shop and we'll send your invite when it's ready.</p>
+        <ul class="facts">
+          <li>Invites go out by city and by phone, starting in India, so we can test in real shop light.</li>
+          <li>One email when your invite is ready. No newsletter, no reminders.</li>
+          <li>Your palette stays free when the app launches.</li>
+        </ul>
+      </div>
+
+      <form class="form" data-waitlist novalidate>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" autocomplete="email" inputmode="email" required placeholder="you@example.com" />
+          <small class="error" data-error="email"></small>
+        </label>
+
+        <fieldset class="field">
+          <legend>Your phone</legend>
+          <div class="choices">
+            <label><input type="radio" name="platform" value="android" checked /> <span>Android</span></label>
+            <label><input type="radio" name="platform" value="ios" /> <span>iPhone</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>You mostly shop for</legend>
+          <div class="choices">
+            <label><input type="radio" name="shopFor" value="womenswear" checked /> <span>Womenswear</span></label>
+            <label><input type="radio" name="shopFor" value="menswear" /> <span>Menswear</span></label>
+            <label><input type="radio" name="shopFor" value="both" /> <span>Both</span></label>
+          </div>
+        </fieldset>
+
+        <label class="field">
+          <span>City <em>optional</em></span>
+          <input type="text" name="city" autocomplete="address-level2" placeholder="Bengaluru" />
+        </label>
+
+        <label class="consent">
+          <input type="checkbox" name="consent" required />
+          <span>Email me when my invite is ready. Nothing else. I've read the <a href="privacy.html">waitlist privacy note</a>.</span>
+        </label>
+        <small class="error" data-error="consent"></small>
+
+        <button class="btn btn--wide" type="submit">Join early access</button>
+
+        <div class="form__done" data-done hidden tabindex="-1">
+          <p class="form__done-title"><span class="done-ring" aria-hidden="true"></span>You're on the list.</p>
+          <p data-done-text>We'll email you once, when your invite is ready.</p>
+        </div>
+      </form>
+    </section>
+  </main>
 
   <footer class="footer">
-    <p>
-      <a href="privacy.html">Privacy Policy</a> &nbsp;·&nbsp;
-      <a href="support.html">Support</a> &nbsp;·&nbsp;
-      &copy; 2026 The Holidays AI
-    </p>
+    <a class="brand" href="#top" aria-label="Aura, back to top">
+      <img src="assets/img/mark-small.webp" alt="" width="26" height="26" />
+      <span>aura</span>
+    </a>
+    <p>Made in Bengaluru.</p>
+    <nav aria-label="Legal">
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="mailto:hello@aura-app.in">hello@aura-app.in</a>
+    </nav>
   </footer>
+
+  <script src="main.js?v=6" defer></script>
 </body>
 </html>
