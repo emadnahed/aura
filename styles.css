@@ -2,12 +2,12 @@
    Anek is the only typeface: Wide Light against Wide Bold for headlines, as on every app screen.
    Motion budget: one load sequence (the hero) and one scroll scene (the phone). Everything else answers a tap. */
 
-@font-face { font-family: 'Anek Wide'; src: url('assets/fonts/Anek-WideLight.ttf') format('truetype'); font-weight: 300; font-display: swap; }
-@font-face { font-family: 'Anek Wide'; src: url('assets/fonts/Anek-WideSemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
-@font-face { font-family: 'Anek Wide'; src: url('assets/fonts/Anek-WideBold.ttf') format('truetype'); font-weight: 760; font-display: swap; }
-@font-face { font-family: 'Anek'; src: url('assets/fonts/Anek-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
-@font-face { font-family: 'Anek'; src: url('assets/fonts/Anek-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
-@font-face { font-family: 'Anek'; src: url('assets/fonts/Anek-SemiBold.ttf') format('truetype'); font-weight: 620; font-display: swap; }
+@font-face { font-family: 'Anek Wide'; src: url('assets/fonts/Anek-WideLight.woff2') format('woff2'), url('assets/fonts/Anek-WideLight.ttf') format('truetype'); font-weight: 300; font-display: swap; }
+@font-face { font-family: 'Anek Wide'; src: url('assets/fonts/Anek-WideSemiBold.woff2') format('woff2'), url('assets/fonts/Anek-WideSemiBold.ttf') format('truetype'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Anek Wide'; src: url('assets/fonts/Anek-WideBold.woff2') format('woff2'), url('assets/fonts/Anek-WideBold.ttf') format('truetype'); font-weight: 760; font-display: swap; }
+@font-face { font-family: 'Anek'; src: url('assets/fonts/Anek-Regular.woff2') format('woff2'), url('assets/fonts/Anek-Regular.ttf') format('truetype'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Anek'; src: url('assets/fonts/Anek-Medium.woff2') format('woff2'), url('assets/fonts/Anek-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Anek'; src: url('assets/fonts/Anek-SemiBold.woff2') format('woff2'), url('assets/fonts/Anek-SemiBold.ttf') format('truetype'); font-weight: 620; font-display: swap; }
 
 :root {
   --night: #080313;      /* page ground, equal to the photography's background */
@@ -469,3 +469,69 @@ section.privacy, section.waitlist { padding-left: max(var(--gutter), calc((100% 
 .facts { list-style: none; padding: 0; margin: 28px 0 0; }
 .facts li { padding: 14px 0; border-top: 1px solid var(--hairline); color: var(--lavender); max-width: 46ch; }
 @media (max-width: 860px) { .proof__cols { grid-template-columns: 1fr; } }
+
+
+/* ── Clarity pass: anyone should get it in five seconds ───────────────── */
+:root { --tick: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23F6C56B' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+
+/* The A is drawn from two clipped halves only while the light travels; once still, one whole copy (no centre seam). */
+.is-calm .m-right, .is-live .m-right { display: none; }
+.is-calm .m-left, .is-live .m-left { clip-path: none; -webkit-mask: none; mask: none; }
+
+/* Hero: the whole product in three numbered steps, under the promise. */
+.steps3 { list-style: none; padding: 0; margin: clamp(22px, 3.4vh, 32px) auto 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; }
+.steps3 li { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 6px 18px 6px 6px; border-radius: 999px; background: var(--raised); box-shadow: 0 0 0 1px var(--hairline); color: var(--lavender); font-size: 1rem; text-align: left; }
+.steps3 b { color: var(--paper); font-weight: 620; }
+.steps3__n { flex: none; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--gold); color: var(--ink); font: 700 0.95rem/1 var(--body); }
+.steps3__v { display: inline-flex; align-items: center; gap: 6px; margin-left: 4px; color: var(--gold); font-weight: 620; white-space: nowrap; }
+.steps3__v::before { content: ''; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--gold); background: no-repeat center / 11px var(--tick); }
+.is-anim .steps3 li { opacity: 0; transform: translateY(12px); }
+.is-anim.is-ready .steps3 li { animation: up 420ms cubic-bezier(0.16, 1, 0.3, 1) 1900ms forwards; }
+.is-anim.is-ready .steps3 li:nth-child(2) { animation-delay: 1990ms; }
+.is-anim.is-ready .steps3 li:nth-child(3) { animation-delay: 2080ms; }
+.is-anim.is-ready .hero__actions { animation-delay: 2160ms; }
+.is-anim.is-ready .hero__note { animation-delay: 2220ms; }
+@media (max-width: 860px) {
+  .hero__mark { width: clamp(140px, 21vh, 210px); }
+  .hero__word { margin-bottom: 14px; }
+  .steps3 { flex-direction: column; align-items: stretch; width: min(100%, 330px); }
+}
+
+/* Try it: the answer sits next to Priya, so it is on screen the moment the colour changes. */
+.try__figure .figure-wrap { position: relative; z-index: 1; height: 100%; aspect-ratio: 2 / 3; }
+.try__figure .figure-wrap .figure { width: 100%; height: 100%; }
+.badge {
+  position: absolute; z-index: 2; left: 60%; top: 27%; margin: 0;
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px 8px 8px; border-radius: 999px; white-space: nowrap;
+  background: #17152c; color: var(--paper); font: 620 1.02rem/1 var(--body);
+  box-shadow: 0 0 0 1.5px rgba(246, 197, 107, 0.7), 0 16px 40px -14px rgba(0, 0, 0, 0.7);
+}
+.badge i { flex: none; width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--gold); background: no-repeat center / 16px var(--tick); }
+.badge[data-kind='close'] i { border-style: dashed; background-image: none; }
+.badge[data-kind='not'] { box-shadow: 0 0 0 1.5px rgba(201, 194, 230, 0.45), 0 16px 40px -14px rgba(0, 0, 0, 0.7); color: var(--lavender); }
+.badge[data-kind='not'] i, .badge[data-kind='hint'] i { border-color: var(--muted); border-style: dashed; background-image: none; }
+.badge.is-new { animation: badge-pop 380ms cubic-bezier(0.34, 1.5, 0.64, 1); }
+@keyframes badge-pop { from { opacity: 0; transform: translateY(8px) scale(0.86); } to { opacity: 1; transform: none; } }
+@media (max-width: 860px) { .badge { left: 64%; top: 30%; font-size: 0.86rem; padding: 6px 12px 6px 6px; } .badge i { width: 24px; height: 24px; background-size: 13px; } }
+
+.verdict__who { margin: 0 0 10px; font-size: 0.82rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+
+/* Swatches say which group they are in, with a tick on the ones that suit. */
+.swatches__group:first-child { margin-top: 0; }
+.swatch i { position: relative; }
+.swatch[data-kind='suits'] i::after { content: ''; position: absolute; right: 6px; top: 6px; width: 20px; height: 20px; border-radius: 50%; background: rgba(16, 14, 30, 0.72) no-repeat center / 12px var(--tick); }
+/* Before the first tap, one swatch nudges, so it's clear these are buttons. */
+.swatches.is-hint .swatch:nth-of-type(2) i { animation: nudge 1.8s ease-in-out 1s 3; }
+@keyframes nudge { 0%, 60%, 100% { transform: none; } 20% { transform: translateY(-5px); box-shadow: 0 0 0 2px var(--night), 0 0 0 4px rgba(246, 197, 107, 0.7); } 40% { transform: none; } }
+
+/* How it works: numbered, so you always know which step you're on. */
+.story__steps { counter-reset: step; }
+.story__steps li { counter-increment: step; }
+.story__steps h3 { display: flex; align-items: baseline; gap: 14px; }
+.story__steps h3::before { content: counter(step); flex: none; align-self: center; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--hairline); font: 620 0.95rem/1 var(--body); color: var(--muted); transition: background 300ms, color 300ms, border-color 300ms; }
+@media (max-width: 860px) { .story__steps h3::before { background: var(--gold); border-color: var(--gold); color: var(--ink); } }
+@media (min-width: 861px) { .story__steps li.is-active h3::before { background: var(--gold); border-color: var(--gold); color: var(--ink); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .badge, .swatch i, .steps3 li { animation: none !important; opacity: 1 !important; transform: none !important; }
+}

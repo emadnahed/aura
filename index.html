@@ -6,6 +6,7 @@
   <title>Aura · Find the colours that suit you</title>
   <meta name="description" content="Point your phone at any garment and Aura tells you if the colour suits you, why, and what to wear with it. Built for Indian and South Asian skin first. Join early access." />
   <meta name="theme-color" content="#080313" />
+  <meta name="aura-contact" content="tech@theholidays.ai" />
   <link rel="icon" href="assets/img/favicon.png" />
   <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
   <meta property="og:type" content="website" />
@@ -13,9 +14,9 @@
   <meta property="og:description" content="Check any garment in seconds. A verdict, a reason, and what to wear with it. Early access opening soon." />
   <meta property="og:image" content="assets/img/og.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
-  <link rel="preload" href="assets/fonts/Anek-WideLight.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="preload" href="assets/fonts/Anek-WideBold.ttf" as="font" type="font/ttf" crossorigin />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="preload" href="assets/fonts/Anek-WideLight.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="assets/fonts/Anek-WideBold.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="styles.css?v=11" />
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"MobileApplication","name":"Aura","operatingSystem":"Android, iOS","applicationCategory":"LifestyleApplication","description":"Find the colours that suit you and check any garment in seconds. Built for Indian and South Asian skin first.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
   </script>
@@ -57,10 +58,15 @@
         <span class="line"><span>Find the colours</span></span>
         <span class="line"><span>that <strong>suit you.</strong></span></span>
       </h1>
-      <p class="hero__sub w-in">Point your phone at any garment. Aura tells you if it suits you, why, and what to wear with it. Built for Indian and South Asian skin first.</p>
+      <p class="hero__sub w-in">Point your phone at any piece of clothing. Aura tells you if the colour suits you, and why. Built for Indian and South Asian skin first.</p>
+      <ol class="steps3" aria-label="How Aura works, in three steps">
+        <li><span class="steps3__n" aria-hidden="true">1</span><span><b>Scan your face</b> once</span></li>
+        <li><span class="steps3__n" aria-hidden="true">2</span><span><b>Get your colours</b></span></li>
+        <li><span class="steps3__n" aria-hidden="true">3</span><span><b>Point at clothes</b> <span class="steps3__v">Suits you</span></span></li>
+      </ol>
       <div class="hero__actions w-in">
         <a class="btn btn--welcome" href="#waitlist"><span class="ring-icon" aria-hidden="true"></span>Join early access</a>
-        <a class="link" href="#try">See it on a sample look</a>
+        <a class="link" href="#try">Try it on Priya</a>
       </div>
       <p class="hero__note w-in">Android and iPhone. Your first palette is free, with no account.</p>
     </section>
@@ -69,14 +75,17 @@
     <section class="try" id="try" aria-labelledby="try-title">
       <div class="try__head">
         <h2 id="try-title" class="headline headline--md"><span>Does this</span> <strong>suit me?</strong></h2>
-        <p>The question in every shop. Pick a colour for Priya, our sample model, and see what Aura would tell her. Then build the rest of the outfit, one piece at a time.</p>
+        <p>The question in every shop. Tap a colour and Priya, our sample model, wears it. The answer appears beside her. Then pick bottoms and shoes.</p>
       </div>
 
       <div class="try__body">
         <div class="try__figure">
           <div class="stage stage--small" aria-hidden="true"><span class="stage__ring"></span><span class="stage__pool"></span></div>
           <span class="try__aura" aria-hidden="true"></span>
-          <canvas class="figure" width="768" height="1152" data-figure="try" role="img" aria-label="Priya wearing the outfit you are building"></canvas>
+          <div class="figure-wrap">
+            <canvas class="figure" width="768" height="1152" data-figure="try" role="img" aria-label="Priya wearing the outfit you are building"></canvas>
+            <p class="badge" data-badge aria-hidden="true"><i></i><span data-badge-text>Suits Priya</span></p>
+          </div>
         </div>
 
         <div class="try__panel">
@@ -91,6 +100,7 @@
           <div class="swatches" data-swatches role="tabpanel" aria-label="Colours to try"></div>
 
           <div class="verdict" aria-live="polite">
+            <p class="verdict__who">What Aura tells Priya</p>
             <p class="verdict__kind" data-verdict-kind></p>
             <p class="verdict__name" data-verdict-name></p>
             <p class="verdict__why" data-verdict-why></p>
@@ -320,7 +330,7 @@
         <button class="btn btn--wide" type="submit">Join early access</button>
 
         <div class="form__done" data-done hidden tabindex="-1">
-          <p class="form__done-title"><span class="done-ring" aria-hidden="true"></span>You're on the list.</p>
+          <p class="form__done-title"><span class="done-ring" aria-hidden="true"></span><span data-done-title>You're on the list.</span></p>
           <p data-done-text>We'll email you once, when your invite is ready.</p>
         </div>
       </form>
@@ -336,10 +346,11 @@
     <nav aria-label="Legal">
       <a href="privacy.html">Privacy</a>
       <a href="terms.html">Terms</a>
-      <a href="mailto:hello@aura-app.in">hello@aura-app.in</a>
+      <a href="support.html">Help</a>
+      <a href="mailto:tech@theholidays.ai">tech@theholidays.ai</a>
     </nav>
   </footer>
 
-  <script src="main.js?v=6" defer></script>
+  <script src="main.js?v=7" defer></script>
 </body>
 </html>

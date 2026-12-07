@@ -6,7 +6,7 @@
 // 2. "Does this suit me?": a sample Warm Autumn palette with the app's verdicts and one sentence of why,
 //    built top → bottoms → shoes, as the app's outfit chain does.
 // 3. The story: on wide screens the phone is pinned and its screen follows the scroll.
-// 4. The waitlist: a mock that stores entries on this device until a real endpoint is set
+// 4. The waitlist: opens the visitor's email app with the request until a real endpoint is set
 //    (<meta name="aura-waitlist-endpoint" content="https://…">).
 
 const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -165,6 +165,7 @@ const SHOES = [
 const OPTIONS = { top: TOPS, bottom: BOTTOMS, shoes: SHOES };
 const SLOT_WORD = { top: 'top', bottom: 'bottoms', shoes: 'shoes' };
 const KIND_WORDS = { suits: 'Suits you', close: 'Close to your range', not: 'Not your strongest colour' };
+const BADGE_WORDS = { suits: 'Suits Priya', close: 'Close to her range', not: 'Not her strongest' };
 
 const views = {};
 const outfit = { top: 'Dusty teal', bottom: 'Cream', shoes: null };
@@ -181,6 +182,8 @@ function setupTry() {
   const tryBtn = section.querySelector('[data-verdict-try]');
   const outfitEl = section.querySelector('[data-outfit]');
   const canvas = section.querySelector('canvas');
+  const badge = section.querySelector('[data-badge]');
+  const badgeText = section.querySelector('[data-badge-text]');
   let slot = 'top';
 
   const find = (s, name) => OPTIONS[s].find((o) => o.name === name);
@@ -196,6 +199,8 @@ function setupTry() {
     const name = outfit[slot];
     if (!name) {
       verdict.dataset.kind = '';
+      badge.dataset.kind = 'hint';
+      badgeText.textContent = 'Pick shoes';
       kindEl.textContent = '';
       nameEl.textContent = 'Pick shoes';
       whyEl.textContent = `Shoes that go with the ${outfit.top.toLowerCase()} top and ${outfit.bottom.toLowerCase()} bottoms.`;
@@ -204,6 +209,8 @@ function setupTry() {
     }
     const o = find(slot, name);
     verdict.dataset.kind = o.kind;
+    badge.dataset.kind = o.kind;
+    badgeText.textContent = BADGE_WORDS[o.kind];
     kindEl.textContent = KIND_WORDS[o.kind];
     nameEl.textContent = o.name;
     whyEl.textContent = typeof o.why === 'function' ? o.why(outfit.top.toLowerCase()) : o.why;
@@ -219,18 +226,24 @@ function setupTry() {
   function renderSwatches() {
     swatches.innerHTML = '';
     let lightShown = false;
+    const label = (text) => {
+      const group = document.createElement('p');
+      group.className = 'swatches__group';
+      group.textContent = text;
+      swatches.append(group);
+    };
+    if (slot === 'top') label('Suit Priya');
     for (const o of OPTIONS[slot]) {
       if (o.light && !lightShown && slot === 'top') {
-        const group = document.createElement('p');
-        group.className = 'swatches__group';
-        group.textContent = 'Go lighter on';
-        swatches.append(group);
+        label('Not her strongest');
         lightShown = true;
       }
       const b = document.createElement('button');
       b.type = 'button';
       b.className = `swatch${o.light ? ' swatch--light' : ''}`;
+      b.dataset.kind = o.kind;
       b.setAttribute('aria-pressed', String(outfit[slot] === o.name));
+      b.setAttribute('aria-label', `${o.name}, ${KIND_WORDS[o.kind].toLowerCase()}`);
       b.innerHTML = `<i style="background:${o.hex}"></i><span>${o.name}</span>`;
       b.addEventListener('click', () => choose(o.name));
       swatches.append(b);
@@ -248,8 +261,10 @@ function setupTry() {
     outfit[slot] = name;
     const o = find(slot, name);
     views.try?.set(slot, o.hex);
+    swatches.classList.remove('is-hint');
     if (!still) {
       replay(verdict, 'is-new');
+      replay(badge, 'is-new');
       if (o.kind === 'suits') replay(aura, 'is-pulse');
     }
     renderSwatches();
@@ -276,6 +291,7 @@ function setupTry() {
   });
 
   views.try = new FigureView(canvas, { top: find('top', outfit.top).hex, bottom: find('bottom', outfit.bottom).hex });
+  if (!still) swatches.classList.add('is-hint');
   renderSwatches();
   showVerdict();
   describe();
@@ -415,7 +431,6 @@ function setupPrivacy() {
 
 /* ── 4 · Waitlist ─────────────────────────────────────────────────────── */
 
-const WAITLIST_KEY = 'aura-waitlist';
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 async function submitWaitlist(entry) {
@@ -426,13 +441,18 @@ async function submitWaitlist(entry) {
     if (!res.ok) throw new Error(`waitlist ${res.status}`);
     return 'joined';
   }
-  // Mock: kept on this device only, until the endpoint exists.
-  await new Promise((r) => setTimeout(r, 700));
-  const list = JSON.parse(localStorage.getItem(WAITLIST_KEY) || '[]');
-  if (list.some((e) => e.email === entry.email)) return 'already';
-  list.push(entry);
-  localStorage.setItem(WAITLIST_KEY, JSON.stringify(list));
-  return 'joined';
+  // No endpoint yet: hand the request to the visitor's own email app, so it really reaches us.
+  const to = document.querySelector('meta[name="aura-contact"]')?.content;
+  const body = [
+    'Please add me to Aura early access.',
+    '',
+    `Email: ${entry.email}`,
+    `Phone: ${entry.platform === 'ios' ? 'iPhone' : 'Android'}`,
+    `I mostly shop for: ${entry.shopFor}`,
+    entry.city ? `City: ${entry.city}` : '',
+  ].filter((l, i) => l || i === 1).join('\n');
+  window.location.href = `mailto:${to}?subject=${encodeURIComponent('Aura early access')}&body=${encodeURIComponent(body)}`;
+  return 'mail';
 }
 
 function setupWaitlist() {
@@ -476,10 +496,15 @@ function setupWaitlist() {
         consent: true,
         joinedAt: new Date().toISOString(),
       });
-      doneText.textContent =
-        status === 'already'
-          ? 'That email is already on the list. We’ll write once, when your invite is ready.'
-          : 'We’ll email you once, when your invite is ready.';
+      if (status === 'mail') {
+        form.querySelector('[data-done-title]').textContent = 'One last tap.';
+        doneText.textContent = 'Your email app has opened with your request. Press Send and you’re on the list.';
+      } else {
+        doneText.textContent =
+          status === 'already'
+            ? 'That email is already on the list. We’ll write once, when your invite is ready.'
+            : 'We’ll email you once, when your invite is ready.';
+      }
       form.classList.add('is-done');
       done.hidden = false;
       done.focus();
